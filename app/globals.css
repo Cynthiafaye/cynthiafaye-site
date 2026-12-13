@@ -261,18 +261,19 @@ body {
 /* ---------- Candy Fortunes (coming soon) ---------- */
 .cf-page {
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(255, 105, 180, 0.28), transparent 60%),
-    radial-gradient(ellipse at 20% 85%, rgba(147, 51, 234, 0.35), transparent 60%),
-    linear-gradient(160deg, #1a0526 0%, #3b0b3f 45%, #5a1050 75%, #2a0636 100%);
+    radial-gradient(ellipse at 50% 42%, #fff6fb 0%, #ffd1e8 30%, rgba(255, 182, 220, 0) 62%),
+    radial-gradient(ellipse at 15% 90%, rgba(236, 72, 153, 0.45), transparent 55%),
+    radial-gradient(ellipse at 90% 10%, rgba(244, 114, 182, 0.5), transparent 50%),
+    linear-gradient(160deg, #f9a8d4 0%, #f472b6 45%, #ec4899 75%, #db2777 100%);
 }
 .cf-coming {
-  background: linear-gradient(90deg, #c8932e, #fff6c8, #ffd700, #fff6c8, #c8932e);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 3s ease-in-out infinite;
-  text-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+  color: #9d174d;
+  font-weight: 700;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.85), 0 0 2px rgba(255, 215, 0, 0.6);
+}
+.cf-future {
+  color: #8b1a55;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 2px 0 rgba(255, 215, 0, 0.35);
 }
 .cf-logo-wrap {
   position: relative;

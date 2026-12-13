@@ -53,11 +53,11 @@ export default function CandyFortunesPage() {
       <GlitterDots count={45} />
       <FloatingStars count={28} />
 
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-pink-500/20 rounded-full blur-[110px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[130px]" />
+      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-white/30 rounded-full blur-[110px]" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-fuchsia-500/25 rounded-full blur-[130px]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-gold-bright/10 rounded-full blur-[150px]" />
 
-      <Link href="/" className="absolute top-6 left-6 z-20 font-script text-3xl text-gold-bright hover:text-pink-200 transition-colors">
+      <Link href="/" className="absolute top-6 left-6 z-20 font-script text-3xl text-[#8b1a55] hover:text-white transition-colors">
         Cynthia Faye
       </Link>
 
@@ -71,13 +71,13 @@ export default function CandyFortunesPage() {
           <img src="/candy-fortunes-logo.png" alt="Candy Fortunes by Cynthia Faye" className="relative w-full h-auto" />
         </div>
 
-        <p className="font-script text-5xl md:text-7xl text-shimmer animate-slide-up" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>
+        <p className="cf-future font-script text-5xl md:text-7xl animate-slide-up" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>
           Your future awaits&hellip;
         </p>
 
         <div className="divider-glam w-48 mx-auto my-8" />
 
-        <Link href="/" className="font-display uppercase tracking-[0.25em] text-sm text-purple-200 hover:text-gold-bright transition-colors">
+        <Link href="/" className="font-display uppercase tracking-[0.25em] text-sm font-semibold text-[#8b1a55] hover:text-white transition-colors">
           &#10024; Back to Cynthia Faye &#10024;
         </Link>
       </div>
