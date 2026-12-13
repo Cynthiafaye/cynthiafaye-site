@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import SparkleField from '@/app/components/SparkleField';
 import GlitterDots from '@/app/components/GlitterDots';
 
@@ -57,9 +56,9 @@ export default function CandyFortunesPage() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-fuchsia-500/25 rounded-full blur-[130px]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-gold-bright/10 rounded-full blur-[150px]" />
 
-      <Link href="/" className="absolute top-6 left-6 z-20 font-script text-3xl text-[#8b1a55] hover:text-white transition-colors">
+      <a href="/" className="absolute top-6 left-6 z-20 font-script text-3xl text-[#8b1a55] hover:text-white transition-colors">
         Cynthia Faye
-      </Link>
+      </a>
 
       <div className="relative z-10 text-center px-6 py-16 max-w-3xl mx-auto">
         <p className="cf-coming font-display uppercase tracking-[0.45em] text-lg md:text-2xl animate-slide-up" style={{ animationFillMode: 'both' }}>
@@ -77,9 +76,9 @@ export default function CandyFortunesPage() {
 
         <div className="divider-glam w-48 mx-auto my-8" />
 
-        <Link href="/" className="font-display uppercase tracking-[0.25em] text-sm font-semibold text-[#8b1a55] hover:text-white transition-colors">
+        <a href="/" className="font-display uppercase tracking-[0.25em] text-sm font-semibold text-[#8b1a55] hover:text-white transition-colors">
           &#10024; Back to Cynthia Faye &#10024;
-        </Link>
+        </a>
       </div>
     </main>
   );

@@ -74,11 +74,11 @@ function HeroSection() {
         </div>
 
         <div className="animate-slide-up mt-8" style={{ animationDelay: '1.3s', animationFillMode: 'both' }}>
-          <Link href="/candyfortunes" className="cf-home-btn" aria-label="Coming soon: Cynthia Faye's Candy Fortunes">
+          <a href="/candyfortunes" className="cf-home-btn" aria-label="Coming soon: Cynthia Faye's Candy Fortunes">
             <span className="l1">&#10022; Coming Soon &#10022;</span>
             <span className="l2">Cynthia Faye&apos;s</span>
             <span className="l3">Candy Fortunes</span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>
