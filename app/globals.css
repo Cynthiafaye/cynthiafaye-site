@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap');
 
 :root {
   --gold: #d4a853;
@@ -26,7 +25,7 @@
 body {
   background: #fffbfe;
   color: #2d1b4e;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-body), 'Cormorant Garamond', serif;
   overflow-x: hidden;
 }
 
@@ -147,7 +146,7 @@ body {
   background: linear-gradient(135deg, var(--pink-hot), var(--pink-bright), var(--pink-hot));
   background-size: 200% 100%;
   color: #fff;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display), 'Playfair Display', serif;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -186,7 +185,7 @@ body {
   background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-bright));
   background-size: 200% 100%;
   color: #2d1b4e;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display), 'Playfair Display', serif;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -337,6 +336,45 @@ body {
 }
 @keyframes cf-sweep { 0%, 60% { left: -60%; } 100% { left: 130%; } }
 .cf-home-btn span { text-transform: uppercase; }
-.cf-home-btn .l1 { font-family: 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.35em; color: #ffd700; }
-.cf-home-btn .l2 { font-family: 'Playfair Display', serif; font-size: 0.8rem; letter-spacing: 0.25em; color: #fbcfe8; }
-.cf-home-btn .l3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.18em; color: #fff; text-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
+.cf-home-btn .l1 { font-family: var(--font-display), 'Playfair Display', serif; font-size: 0.7rem; letter-spacing: 0.35em; color: #ffd700; }
+.cf-home-btn .l2 { font-family: var(--font-display), 'Playfair Display', serif; font-size: 0.8rem; letter-spacing: 0.25em; color: #fbcfe8; }
+.cf-home-btn .l3 { font-family: var(--font-display), 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.18em; color: #fff; text-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
+
+/* ---- Loading screen ---- */
+.cf-loader {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #4a1d6e 0%, #2a0f45 55%, #160726 100%);
+  transition: opacity 0.6s ease, visibility 0.6s;
+  /* safety net: never stays up even if scripts are slow */
+  animation: cf-loader-out 0.6s ease 4s forwards;
+}
+.cf-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes cf-loader-out { to { opacity: 0; visibility: hidden; } }
+.cf-loader-text {
+  position: relative; z-index: 1;
+  font-family: var(--font-script), 'Great Vibes', cursive;
+  font-size: 3.25rem; color: #ffd700;
+  text-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+  animation: cf-loader-breathe 1.8s ease-in-out infinite;
+}
+@keyframes cf-loader-breathe { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+.cf-loader-star {
+  position: absolute; color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+  animation: cf-loader-float 3.2s ease-in-out infinite;
+}
+@keyframes cf-loader-float {
+  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.45; }
+  50% { transform: translateY(-14px) scale(1.1); opacity: 1; }
+}
+/* hero intro waits for the loading screen to lift */
+.cf-hero-wait .animate-slide-up, .cf-hero-wait .animate-fade-in { animation-play-state: paused; }
+/* logo frame appears together with the logo */
+.cf-logo-frame { opacity: 0; transform: scale(0.92); transition: opacity 0.7s ease, transform 0.7s ease; }
+.cf-logo-frame.is-ready { opacity: 1; transform: none; }
+/* quicker taps on phones */
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .cf-loader-star, .cf-loader-text { animation: none; }
+}

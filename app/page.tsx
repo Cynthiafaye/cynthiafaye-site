@@ -1,21 +1,49 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import NavBar from '@/app/components/NavBar';
 import Footer from '@/app/components/Footer';
 import SparkleField from '@/app/components/SparkleField';
 import GlitterDots from '@/app/components/GlitterDots';
 
-function HeroSection() {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-glam-hero">
-      <SparkleField count={50} />
+// Gold stars for the loading screen. Fixed positions so it renders instantly, before any script runs.
+const LOADER_STARS = [
+  { l: '18%', t: '30%', s: 18, d: '0s' }, { l: '78%', t: '24%', s: 24, d: '0.6s' },
+  { l: '30%', t: '68%', s: 14, d: '1.2s' }, { l: '70%', t: '66%', s: 20, d: '0.3s' },
+  { l: '50%', t: '20%', s: 12, d: '1.6s' }, { l: '12%', t: '52%', s: 10, d: '0.9s' },
+  { l: '88%', t: '48%', s: 12, d: '2s' }, { l: '52%', t: '78%', s: 16, d: '1.4s' },
+];
 
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] md:w-[800px] md:h-[800px] rounded-full border border-gold-bright/15 animate-rotate-slow" />
-        <div className="absolute w-[400px] h-[400px] md:w-[550px] md:h-[550px] rounded-full border border-pink-400/15 animate-rotate-slow" style={{ animationDirection: 'reverse', animationDuration: '30s' }} />
-        <div className="absolute w-[250px] h-[250px] md:w-[350px] md:h-[350px] rounded-full border border-purple-400/10 animate-rotate-slow" style={{ animationDuration: '15s' }} />
+function HeroSection() {
+  const logoRef = useRef<HTMLImageElement>(null);
+  const [logoReady, setLogoReady] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
+
+  useEffect(() => {
+    if (logoRef.current?.complete) setLogoReady(true);
+    const cap = setTimeout(() => setLoaderDone(true), 3000);
+    return () => clearTimeout(cap);
+  }, []);
+
+  useEffect(() => {
+    if (!logoReady) return;
+    // short minimum so the loading screen never just flickers
+    const wait = Math.max(0, 500 - performance.now());
+    const t = setTimeout(() => setLoaderDone(true), wait);
+    return () => clearTimeout(t);
+  }, [logoReady]);
+
+  return (
+    <section className={`relative min-h-screen flex items-center justify-center overflow-hidden bg-glam-hero ${loaderDone ? '' : 'cf-hero-wait'}`}>
+      <div className={`cf-loader ${loaderDone ? 'is-done' : ''}`} aria-hidden={loaderDone} role="status">
+        {LOADER_STARS.map((s, i) => (
+          <span key={i} className="cf-loader-star" style={{ left: s.l, top: s.t, fontSize: s.s, animationDelay: s.d }}>&#10022;</span>
+        ))}
+        <span className="cf-loader-text">Loading&hellip;</span>
       </div>
+
+      <SparkleField count={50} />
 
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-pink-500/15 rounded-full blur-[100px]" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/15 rounded-full blur-[120px]" />
@@ -23,13 +51,20 @@ function HeroSection() {
 
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <div className="animate-fade-in">
-          <div className="relative w-56 h-56 md:w-72 md:h-72 mx-auto mb-8 animate-float">
+          <div className={`cf-logo-frame ${logoReady ? 'is-ready' : ''} relative w-56 h-56 md:w-72 md:h-72 mx-auto mb-8 animate-float`}>
             <div className="absolute inset-[-12px] rounded-2xl bg-gradient-to-br from-gold-bright/40 via-pink-500/30 to-purple-500/30 blur-2xl animate-glow-pulse" />
             <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-gold-bright/50 shadow-2xl shadow-gold-bright/20">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/cynthia-faye-logo.png"
+                ref={logoRef}
+                src="/cynthia-faye-logo-hero.webp"
                 alt="Cynthia Faye - The Gift"
+                width={640}
+                height={640}
+                fetchPriority="high"
+                decoding="async"
+                onLoad={() => setLogoReady(true)}
+                onError={() => setLogoReady(true)}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -256,6 +291,7 @@ function TikTokSection() {
                 src={`https://www.tiktok.com/player/v1/${videoId}?autoplay=0`}
                 style={{ width: '100%', height: 500, border: 'none' }}
                 allow="fullscreen"
+                loading="lazy"
                 title={`Cynthia Faye TikTok ${i + 1}`}
               />
             </div>

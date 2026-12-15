@@ -35,9 +35,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Cormorant Garamond', 'serif'],
-        script: ['Great Vibes', 'cursive'],
+        display: ['var(--font-display)', 'Playfair Display', 'serif'],
+        body: ['var(--font-body)', 'Cormorant Garamond', 'serif'],
+        script: ['var(--font-script)', 'Great Vibes', 'cursive'],
       },
       animation: {
         'sparkle': 'sparkle 2s ease-in-out infinite',
