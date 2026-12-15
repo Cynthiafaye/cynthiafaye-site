@@ -347,7 +347,7 @@ body {
   background: radial-gradient(ellipse at 50% 40%, #4a1d6e 0%, #2a0f45 55%, #160726 100%);
   transition: opacity 0.6s ease, visibility 0.6s;
   /* safety net: never stays up even if scripts are slow */
-  animation: cf-loader-out 0.6s ease 4s forwards;
+  animation: cf-loader-out 0.5s ease 2.5s forwards;
 }
 .cf-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes cf-loader-out { to { opacity: 0; visibility: hidden; } }
@@ -368,11 +368,10 @@ body {
   0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.45; }
   50% { transform: translateY(-14px) scale(1.1); opacity: 1; }
 }
-/* hero intro waits for the loading screen to lift */
-.cf-hero-wait .animate-slide-up, .cf-hero-wait .animate-fade-in { animation-play-state: paused; }
 /* logo frame appears together with the logo */
-.cf-logo-frame { opacity: 0; transform: scale(0.92); transition: opacity 0.7s ease, transform 0.7s ease; }
-.cf-logo-frame.is-ready { opacity: 1; transform: none; }
+.cf-logo-frame { opacity: 0; transition: opacity 0.7s ease; animation: float 6s ease-in-out infinite, cf-reveal 0.6s ease 2.5s forwards; }
+.cf-logo-frame.is-ready { opacity: 1; animation: float 6s ease-in-out infinite; }
+@keyframes cf-reveal { to { opacity: 1; } }
 /* quicker taps on phones */
 a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {

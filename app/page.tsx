@@ -35,7 +35,7 @@ function HeroSection() {
   }, [logoReady]);
 
   return (
-    <section className={`relative min-h-screen flex items-center justify-center overflow-hidden bg-glam-hero ${loaderDone ? '' : 'cf-hero-wait'}`}>
+    <section className={`relative min-h-screen flex items-center justify-center overflow-hidden bg-glam-hero`}>
       <div className={`cf-loader ${loaderDone ? 'is-done' : ''}`} aria-hidden={loaderDone} role="status">
         {LOADER_STARS.map((s, i) => (
           <span key={i} className="cf-loader-star" style={{ left: s.l, top: s.t, fontSize: s.s, animationDelay: s.d }}>&#10022;</span>
@@ -51,7 +51,7 @@ function HeroSection() {
 
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <div className="animate-fade-in">
-          <div className={`cf-logo-frame ${logoReady ? 'is-ready' : ''} relative w-56 h-56 md:w-72 md:h-72 mx-auto mb-8 animate-float`}>
+          <div className={`cf-logo-frame ${logoReady ? 'is-ready' : ''} relative w-56 h-56 md:w-72 md:h-72 mx-auto mb-8`}>
             <div className="absolute inset-[-12px] rounded-2xl bg-gradient-to-br from-gold-bright/40 via-pink-500/30 to-purple-500/30 blur-2xl animate-glow-pulse" />
             <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-gold-bright/50 shadow-2xl shadow-gold-bright/20">
               {/* eslint-disable-next-line @next/next/no-img-element */}
