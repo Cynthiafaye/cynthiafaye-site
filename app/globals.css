@@ -130,7 +130,6 @@ body {
 .card-glam {
   background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(253,242,248,0.95));
   border: 1px solid rgba(212, 168, 83, 0.3);
-  backdrop-filter: blur(10px);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 4px 20px rgba(155,89,182,0.08), 0 2px 8px rgba(212,168,83,0.08);
 }
@@ -345,9 +344,9 @@ body {
   position: fixed; inset: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center;
   background: radial-gradient(ellipse at 50% 40%, #4a1d6e 0%, #2a0f45 55%, #160726 100%);
-  transition: opacity 0.6s ease, visibility 0.6s;
+  transition: opacity 0.4s ease, visibility 0.4s;
   /* safety net: never stays up even if scripts are slow */
-  animation: cf-loader-out 0.5s ease 2.5s forwards;
+  animation: cf-loader-out 0.4s ease 1.8s forwards;
 }
 .cf-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes cf-loader-out { to { opacity: 0; visibility: hidden; } }
@@ -369,7 +368,7 @@ body {
   50% { transform: translateY(-14px) scale(1.1); opacity: 1; }
 }
 /* logo frame appears together with the logo */
-.cf-logo-frame { opacity: 0; transition: opacity 0.7s ease; animation: float 6s ease-in-out infinite, cf-reveal 0.6s ease 2.5s forwards; }
+.cf-logo-frame { opacity: 0; transition: opacity 0.7s ease; animation: float 6s ease-in-out infinite, cf-reveal 0.5s ease 1.8s forwards; }
 .cf-logo-frame.is-ready { opacity: 1; animation: float 6s ease-in-out infinite; }
 @keyframes cf-reveal { to { opacity: 1; } }
 /* quicker taps on phones */
@@ -377,3 +376,16 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 @media (prefers-reduced-motion: reduce) {
   .cf-loader-star, .cf-loader-text { animation: none; }
 }
+
+/* lighter effects on phones */
+.sparkle-particle { will-change: transform, opacity; }
+@media (max-width: 768px) {
+  .sparkle-particle:nth-child(n+21) { display: none; }
+  .sparkle-particle { box-shadow: 0 0 6px var(--gold-bright); }
+  .sparkle-particle:nth-child(odd) { box-shadow: 0 0 6px var(--pink-hot); }
+  .sparkle-particle:nth-child(3n) { box-shadow: 0 0 6px var(--purple-vivid); }
+}
+
+/* logo glow: opacity-only pulse (cheap for phones) */
+.cf-glow { animation: cf-glow 3s ease-in-out infinite; will-change: opacity; }
+@keyframes cf-glow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }

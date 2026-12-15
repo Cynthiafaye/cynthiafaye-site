@@ -22,16 +22,12 @@ function HeroSection() {
 
   useEffect(() => {
     if (logoRef.current?.complete) setLogoReady(true);
-    const cap = setTimeout(() => setLoaderDone(true), 3000);
+    const cap = setTimeout(() => setLoaderDone(true), 1200);
     return () => clearTimeout(cap);
   }, []);
 
   useEffect(() => {
-    if (!logoReady) return;
-    // short minimum so the loading screen never just flickers
-    const wait = Math.max(0, 500 - performance.now());
-    const t = setTimeout(() => setLoaderDone(true), wait);
-    return () => clearTimeout(t);
+    if (logoReady) setLoaderDone(true);
   }, [logoReady]);
 
   return (
@@ -45,14 +41,13 @@ function HeroSection() {
 
       <SparkleField count={50} />
 
-      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-pink-500/15 rounded-full blur-[100px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/15 rounded-full blur-[120px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold-bright/10 rounded-full blur-[150px]" />
+      {/* soft colour glows (gradients instead of heavy blur filters, much lighter for phones) */}
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at 25% 25%, rgba(236,72,153,0.16), transparent 32%), radial-gradient(circle at 75% 75%, rgba(168,85,247,0.16), transparent 36%), radial-gradient(circle at 50% 50%, rgba(255,215,0,0.08), transparent 42%)' }} />
 
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <div className="animate-fade-in">
           <div className={`cf-logo-frame ${logoReady ? 'is-ready' : ''} relative w-56 h-56 md:w-72 md:h-72 mx-auto mb-8`}>
-            <div className="absolute inset-[-12px] rounded-2xl bg-gradient-to-br from-gold-bright/40 via-pink-500/30 to-purple-500/30 blur-2xl animate-glow-pulse" />
+            <div className="cf-glow absolute inset-[-48px] pointer-events-none" style={{ background: 'radial-gradient(closest-side at 40% 40%, rgba(255,215,0,0.32), rgba(255,215,0,0) 100%), radial-gradient(closest-side at 60% 60%, rgba(236,72,153,0.3), rgba(236,72,153,0) 100%)' }} />
             <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-gold-bright/50 shadow-2xl shadow-gold-bright/20">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -74,13 +69,13 @@ function HeroSection() {
           </div>
         </div>
 
-        <div className="animate-slide-up" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
+        <div className="animate-slide-up" style={{ animationDelay: '0.05s', animationFillMode: 'both' }}>
           <h1 className="font-script text-5xl md:text-7xl lg:text-8xl text-shimmer mb-4">
             Cynthia Faye
           </h1>
         </div>
 
-        <div className="animate-slide-up" style={{ animationDelay: '0.6s', animationFillMode: 'both' }}>
+        <div className="animate-slide-up" style={{ animationDelay: '0.15s', animationFillMode: 'both' }}>
           <p className="font-display text-lg md:text-xl tracking-[0.3em] uppercase text-pink-200 mb-2">
             The Gift
           </p>
@@ -93,13 +88,13 @@ function HeroSection() {
           </p>
         </div>
 
-        <div className="animate-slide-up mt-10" style={{ animationDelay: '0.9s', animationFillMode: 'both' }}>
+        <div className="animate-slide-up mt-10" style={{ animationDelay: '0.25s', animationFillMode: 'both' }}>
           <Link href="/booking" className="btn-glam text-base md:text-lg inline-block">
             &#10024; Book a Reading &#10024;
           </Link>
         </div>
 
-        <div className="animate-slide-up mt-6" style={{ animationDelay: '1.1s', animationFillMode: 'both' }}>
+        <div className="animate-slide-up mt-6" style={{ animationDelay: '0.35s', animationFillMode: 'both' }}>
           <div className="flex items-center justify-center gap-1">
             {[...Array(5)].map((_, i) => (
               <span key={i} className="star-gold text-xl">&#9733;</span>
@@ -108,7 +103,7 @@ function HeroSection() {
           <p className="text-purple-200 text-sm mt-1 font-body">Trusted by hundreds of clients</p>
         </div>
 
-        <div className="animate-slide-up mt-8" style={{ animationDelay: '1.3s', animationFillMode: 'both' }}>
+        <div className="animate-slide-up mt-8" style={{ animationDelay: '0.45s', animationFillMode: 'both' }}>
           <a href="/candyfortunes" className="cf-home-btn" aria-label="Coming soon: Cynthia Faye's Candy Fortunes">
             <span className="l1">&#10022; Coming Soon &#10022;</span>
             <span className="l2">Cynthia Faye&apos;s</span>
@@ -127,14 +122,14 @@ function ServicesSection() {
       name: 'Diamond Reading',
       price: '$100',
       description: 'A focused, illuminating session that delivers clarity and guidance. Perfect for specific questions or a first-time experience with Cynthia.',
-      image: '/diamond.png',
+      image: '/diamond.webp',
     },
     {
       id: 'signature',
       name: 'Signature Reading',
       price: '$180',
       description: 'Cynthia\'s most popular reading. A deep, immersive journey into your past, present, and future. Comprehensive spiritual guidance tailored to your life path.',
-      image: '/signature.png',
+      image: '/signature.webp',
       featured: true,
     },
     {
@@ -142,7 +137,7 @@ function ServicesSection() {
       name: 'Crossover Reading',
       price: '$180',
       description: 'Connect with loved ones who have crossed over. A profoundly healing experience that bridges the physical and spiritual worlds. Messages of love, closure, and peace.',
-      image: '/crossover.png',
+      image: '/crossover.webp',
     },
   ];
 
@@ -175,6 +170,10 @@ function ServicesSection() {
               <img
                 src={service.image}
                 alt={service.name}
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
                 className="w-24 h-24 mx-auto mb-4 rounded-full object-cover shadow-lg shadow-purple-200/30"
               />
               <h3 className="font-display text-2xl text-purple-800 mb-2">{service.name}</h3>

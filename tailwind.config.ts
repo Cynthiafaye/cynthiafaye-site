@@ -44,8 +44,8 @@ const config: Config = {
         'float': 'float 6s ease-in-out infinite',
         'shimmer': 'shimmer 3s ease-in-out infinite',
         'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
-        'slide-up': 'slide-up 0.8s ease-out',
-        'fade-in': 'fade-in 1s ease-out',
+        'slide-up': 'slide-up 0.6s ease-out',
+        'fade-in': 'fade-in 0.5s ease-out',
         'rotate-slow': 'rotate-slow 20s linear infinite',
       },
       keyframes: {
