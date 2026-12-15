@@ -70,7 +70,7 @@ function HeroSection() {
         </div>
 
         <div className="animate-slide-up" style={{ animationDelay: '0.05s', animationFillMode: 'both' }}>
-          <h1 className="font-script text-5xl md:text-7xl lg:text-8xl text-shimmer mb-4">
+          <h1 className="font-script text-5xl md:text-7xl lg:text-8xl text-shimmer leading-[1.2] pt-[0.2em] pb-[0.15em] px-[0.2em] -mt-[0.2em] mb-1">
             Cynthia Faye
           </h1>
         </div>
