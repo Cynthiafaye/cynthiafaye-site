@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SparkleField from '@/app/components/SparkleField';
 import GlitterDots from '@/app/components/GlitterDots';
 
@@ -46,40 +46,109 @@ function FloatingStars({ count = 26 }: { count?: number }) {
 }
 
 export default function CandyFortunesPage() {
+  const fortuneRef = useRef<HTMLDialogElement>(null);
+  const openFortune = () => {
+    const d = fortuneRef.current;
+    if (!d) return;
+    if (typeof d.showModal === 'function') d.showModal();
+    else d.setAttribute('open', '');
+  };
+  const closeFortune = () => {
+    const d = fortuneRef.current;
+    if (!d) return;
+    if (typeof d.close === 'function') d.close();
+    else d.removeAttribute('open');
+  };
+
   return (
-    <main className="cf-page relative min-h-screen flex items-center justify-center overflow-hidden">
+    <main className="cf-page cfl relative min-h-screen overflow-hidden">
       <SparkleField count={60} />
       <GlitterDots count={45} />
       <FloatingStars count={28} />
 
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-white/30 rounded-full blur-[110px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-fuchsia-500/25 rounded-full blur-[130px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-gold-bright/10 rounded-full blur-[150px]" />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at 25% 20%, rgba(255,255,255,0.3), transparent 35%), radial-gradient(circle at 80% 70%, rgba(217,70,239,0.18), transparent 40%)' }} />
 
-      <a href="/" className="absolute top-6 left-6 z-20 font-script text-3xl text-[#8b1a55] hover:text-white transition-colors">
-        Cynthia Faye
-      </a>
-
-      <div className="relative z-10 text-center px-6 py-16 max-w-3xl mx-auto">
-        <p className="cf-coming font-display uppercase tracking-[0.45em] text-lg md:text-2xl animate-slide-up" style={{ animationFillMode: 'both' }}>
-          Coming Soon
-        </p>
-
-        <div className="cf-logo-wrap mx-auto mt-8 mb-10 animate-float">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/candy-fortunes-logo.png" alt="Candy Fortunes by Cynthia Faye" className="relative w-full h-auto" />
-        </div>
-
-        <p className="cf-future font-script text-5xl md:text-7xl animate-slide-up" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>
-          Your future awaits&hellip;
-        </p>
-
-        <div className="divider-glam w-48 mx-auto my-8" />
-
-        <a href="/" className="font-display uppercase tracking-[0.25em] text-sm font-semibold text-[#8b1a55] hover:text-white transition-colors">
-          &#10024; Back to Cynthia Faye &#10024;
+      <header className="cfl-head relative z-20">
+        <a href="/" className="font-script text-3xl text-[#8b1a55] hover:text-white transition-colors">
+          Cynthia Faye
         </a>
+        <nav className="cfl-nav">
+          <a href="#inside">What&apos;s inside</a>
+          <a href="/" className="cfl-hide-sm">Meet Cynthia</a>
+        </nav>
+      </header>
+
+      <section className="cfl-hero relative z-10">
+        <div className="cfl-copy">
+          <p className="cf-coming font-display uppercase tracking-[0.45em] text-sm md:text-base">Coming Soon</p>
+          <h1 className="cfl-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/candyfortunes/candy-fortunes-logo.webp" alt="Candy Fortunes by Cynthia Faye" width={900} height={548} fetchPriority="high" />
+          </h1>
+          <h2 className="cfl-h2">Magic Fruit Sours</h2>
+          <p className="cfl-p">
+            Sugar-coated fruit sours with a little surprise in every bag. Which of Cynthia&rsquo;s 100 fortunes will you find?
+          </p>
+          <button type="button" className="cfl-btn" onClick={openFortune}>
+            <span aria-hidden="true">&#10022;</span>Reveal My Fortune
+          </button>
+        </div>
+        <div className="cfl-dish">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/candyfortunes/candy-dish-1536.webp"
+            srcSet="/candyfortunes/candy-dish-900.webp 900w, /candyfortunes/candy-dish-1536.webp 1536w"
+            sizes="(max-width: 760px) 100vw, 55vw"
+            alt="Crystal dish piled with sugar-coated Candy Fortunes fruit sours"
+            width={1536}
+            height={1024}
+          />
+        </div>
+      </section>
+
+      <div className="cfl-strip relative z-10">
+        100% Vegan<span aria-hidden="true">&#10022;</span>Gluten Free<span aria-hidden="true">&#10022;</span>Dye Free
       </div>
+
+      <section id="inside" className="cfl-inside relative z-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="cfl-pack"
+          src="/candyfortunes/pouch-front.webp"
+          alt="Pink Candy Fortunes Magic Fruit Sours snack pouch"
+          width={712}
+          height={772}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="cfl-story">
+          <small>Inside the bag</small>
+          <h2 className="cfl-h2">Ten little surprises</h2>
+          <p className="cfl-p">
+            Each bag holds 10 snack-size pouches of Magic Fruit Sours. Open a pouch to find 20 grams of sweet, tangy candy and a fortune written by psychic and medium Cynthia Faye.
+          </p>
+          <p className="cfl-p">Keep your favorite message tucked in your wallet or pass it along to someone who needs it.</p>
+          <b>Contains soy</b>
+        </div>
+      </section>
+
+      <footer className="cfl-foot relative z-10">
+        <a href="/">CynthiaFaye.com</a>
+        <span aria-hidden="true">&#10022;</span>
+        <a href="https://www.tiktok.com/@cynthiafayethegift" target="_blank" rel="noopener noreferrer">Cynthia on TikTok</a>
+      </footer>
+
+      <dialog
+        ref={fortuneRef}
+        className="cfl-fortune"
+        aria-label="Your magic fortune"
+        onClick={(e) => { if (e.target === e.currentTarget) closeFortune(); }}
+      >
+        <button type="button" className="cfl-x" aria-label="Close fortune" onClick={closeFortune}>&times;</button>
+        <div aria-hidden="true">&#10023; &#10022; &#10023;</div>
+        <blockquote>Your Magic Fortune Coming Soon!</blockquote>
+        <div aria-hidden="true">&#10022;</div>
+      </dialog>
     </main>
   );
 }
