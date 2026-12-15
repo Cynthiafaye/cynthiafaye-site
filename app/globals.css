@@ -441,3 +441,29 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   .cfl-pack { width: 62vw; }
   .cfl-foot { font-size: .85rem; gap: 1rem; }
 }
+
+/* ---- Candy Fortunes wholesale pop-up ---- */
+.cfl-nav-ws { font: inherit; letter-spacing: inherit; text-transform: inherit; font-weight: 700; color: #fff; background: #891451; border: 1px solid #ffd690; border-radius: 999px; padding: .45em 1.1em; cursor: pointer; box-shadow: 0 4px 14px rgba(137,20,81,.3); }
+.cfl-nav-ws:hover { background: #671139; }
+.cfl-nav { align-items: center; }
+.cfl-ws-band { text-align: center; padding: 5vw 6% 6vw; }
+.cfl-ws-eyebrow { font-family: var(--font-display), serif; font-weight: 700; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: #8b1a55; margin: 0; }
+.cfl-ws { position: fixed; inset: 0; margin: auto; width: min(92vw, 440px); max-height: 92vh; overflow-y: auto; padding: 30px 26px 26px; text-align: center; color: #521438; border: 3px double #bd862c; border-radius: 22px; background: linear-gradient(150deg, #fff6fb, #ffe0ef 45%, #ffc9e2); box-shadow: 0 20px 60px rgba(66,7,41,.45); }
+.cfl-ws[open] { animation: cfl-pop .35s ease-out; }
+.cfl-ws::backdrop { background: rgba(54,8,32,.55); }
+.cfl-ws-title { font-family: var(--font-display), Georgia, serif; font-weight: 700; font-size: 1.9rem; color: #891451; margin: .2em 0 .1em; }
+.cfl-ws-intro { font-family: var(--font-body), Georgia, serif; font-size: 1.12rem; line-height: 1.35; margin: .3em auto 1em; max-width: 32ch; text-align: center; }
+.cfl-x:focus { outline: none; }
+.cfl-x:focus-visible { outline: 2px solid #d4a853; }
+.cfl-ws-form { display: grid; gap: 10px; text-align: left; }
+.cfl-ws-form label { display: grid; gap: 4px; font-family: var(--font-display), serif; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6b1240; }
+.cfl-ws-opt { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.cfl-ws-form input, .cfl-ws-form textarea { font: 1rem/1.3 system-ui, -apple-system, sans-serif; text-transform: none; letter-spacing: 0; color: #3b0d26; background: #fff; border: 1px solid #e7a9c6; border-radius: 10px; padding: 11px 12px; width: 100%; }
+.cfl-ws-form input:focus, .cfl-ws-form textarea:focus { outline: 2px solid #d4a853; outline-offset: 1px; border-color: #d4a853; }
+.cfl-ws-form .cfl-btn { justify-self: center; margin-top: 6px; }
+.cfl-ws-form .cfl-btn[disabled] { opacity: .7; cursor: wait; }
+.cfl-ws-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cfl-ws-err { color: #b00040; font-size: .95rem; text-align: center; margin: 0; }
+.cfl-ws-done { padding: 10px 0 4px; font-family: var(--font-body), Georgia, serif; font-size: 1.15rem; }
+.cfl-ws-big { font-family: var(--font-script), cursive; font-size: 2.6rem; color: #891451; margin: 0; }
+@media (max-width: 900px) { .cfl-nav { gap: 1rem; } .cfl-nav-ws { font-size: .75rem; } }

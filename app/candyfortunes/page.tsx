@@ -45,8 +45,96 @@ function FloatingStars({ count = 26 }: { count?: number }) {
   );
 }
 
+type SendState = 'idle' | 'sending' | 'sent' | 'error';
+
+// "Now accepting wholesale inquiries" pop-up with a contact form.
+function WholesaleDialog({ dialogRef, onClose }: { dialogRef: React.RefObject<HTMLDialogElement>; onClose: () => void }) {
+  const [state, setState] = useState<SendState>('idle');
+  const [error, setError] = useState('');
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setState('sending');
+    setError('');
+    try {
+      const res = await fetch('/api/wholesale', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+      setState('sent');
+      form.reset();
+    } catch (err) {
+      setState('error');
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    }
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="cfl-ws"
+      aria-labelledby="cfl-ws-title"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onClose={() => { if (state === 'sent') setState('idle'); }}
+    >
+      <button type="button" className="cfl-x" aria-label="Close" onClick={onClose}>&times;</button>
+      <p className="cfl-ws-eyebrow">&#10022; Now Accepting &#10022;</p>
+      <h2 id="cfl-ws-title" className="cfl-ws-title">Wholesale Inquiries</h2>
+      {state === 'sent' ? (
+        <div className="cfl-ws-done" role="status">
+          <p className="cfl-ws-big">Thank you!</p>
+          <p>Your inquiry has been sent. The Candy Fortunes team will be in touch soon.</p>
+          <button type="button" className="cfl-btn" onClick={onClose}>Close</button>
+        </div>
+      ) : (
+        <form onSubmit={submit} className="cfl-ws-form">
+          <p className="cfl-ws-intro">Want Candy Fortunes in your shop? Leave your details and we&rsquo;ll get back to you.</p>
+          <label>Name<input name="name" type="text" autoComplete="name" required maxLength={120} /></label>
+          <label>Business name<input name="business" type="text" autoComplete="organization" required maxLength={160} /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" required maxLength={160} /></label>
+          <label>Phone number<input name="phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
+          <label>Message <span className="cfl-ws-opt">(optional)</span><textarea name="message" rows={3} maxLength={2000} /></label>
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" className="cfl-ws-hp" aria-hidden="true" />
+          {state === 'error' && <p className="cfl-ws-err" role="alert">{error}</p>}
+          <button type="submit" className="cfl-btn" disabled={state === 'sending'}>
+            <span aria-hidden="true">&#10022;</span>{state === 'sending' ? 'Sending…' : 'Send Inquiry'}
+          </button>
+        </form>
+      )}
+    </dialog>
+  );
+}
+
+
 export default function CandyFortunesPage() {
   const fortuneRef = useRef<HTMLDialogElement>(null);
+  const wholesaleRef = useRef<HTMLDialogElement>(null);
+  const openWholesale = () => {
+    const d = wholesaleRef.current;
+    if (!d || d.open) return;
+    if (typeof d.showModal === 'function') d.showModal();
+    else d.setAttribute('open', '');
+  };
+  const closeWholesale = () => {
+    const d = wholesaleRef.current;
+    if (!d) return;
+    if (typeof d.close === 'function') d.close();
+    else d.removeAttribute('open');
+  };
+
+  // show the wholesale pop-up once per visit, a few seconds after the page opens
+  useEffect(() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem('cf-wholesale-seen') === '1'; } catch { /* storage unavailable */ }
+    if (seen) return;
+    const t = setTimeout(() => {
+      if (fortuneRef.current?.open) return;
+      openWholesale();
+      try { sessionStorage.setItem('cf-wholesale-seen', '1'); } catch { /* storage unavailable */ }
+    }, 3500);
+    return () => clearTimeout(t);
+  }, []);
   const openFortune = () => {
     const d = fortuneRef.current;
     if (!d) return;
@@ -73,7 +161,8 @@ export default function CandyFortunesPage() {
           Cynthia Faye
         </a>
         <nav className="cfl-nav">
-          <a href="#inside">What&apos;s inside</a>
+          <a href="#inside" className="cfl-hide-sm">What&apos;s inside</a>
+          <button type="button" className="cfl-nav-ws" onClick={openWholesale}>Wholesale</button>
           <a href="/" className="cfl-hide-sm">Meet Cynthia</a>
         </nav>
       </header>
@@ -132,11 +221,22 @@ export default function CandyFortunesPage() {
         </div>
       </section>
 
+      <section className="cfl-ws-band relative z-10">
+        <p className="cfl-ws-eyebrow">&#10022; Now Accepting &#10022;</p>
+        <h2 className="cfl-h2">Wholesale Inquiries</h2>
+        <p className="cfl-p">Bring Candy Fortunes to your store, boutique or event.</p>
+        <button type="button" className="cfl-btn" onClick={openWholesale}>
+          <span aria-hidden="true">&#10022;</span>Contact Us
+        </button>
+      </section>
+
       <footer className="cfl-foot relative z-10">
         <a href="/">CynthiaFaye.com</a>
         <span aria-hidden="true">&#10022;</span>
         <a href="https://www.tiktok.com/@cynthiafayethegift" target="_blank" rel="noopener noreferrer">Cynthia on TikTok</a>
       </footer>
+
+      <WholesaleDialog dialogRef={wholesaleRef} onClose={closeWholesale} />
 
       <dialog
         ref={fortuneRef}
