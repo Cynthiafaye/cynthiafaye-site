@@ -176,7 +176,7 @@ export default function CandyFortunesPage() {
           </h1>
           <h2 className="cfl-h2">Magic Fruit Sours</h2>
           <p className="cfl-p">
-            Sugar-coated fruit sours with a little surprise in every bag. Which of Cynthia&rsquo;s 100 fortunes will you find?
+            Sugar-coated fruit sours with a little surprise in every bag. Which magic fortune will you get from Cynthia?
           </p>
           <button type="button" className="cfl-btn" onClick={openFortune}>
             <span aria-hidden="true">&#10022;</span>Reveal My Fortune
