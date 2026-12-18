@@ -123,18 +123,6 @@ export default function CandyFortunesPage() {
     else d.removeAttribute('open');
   };
 
-  // show the wholesale pop-up once per visit, a few seconds after the page opens
-  useEffect(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem('cf-wholesale-seen') === '1'; } catch { /* storage unavailable */ }
-    if (seen) return;
-    const t = setTimeout(() => {
-      if (fortuneRef.current?.open) return;
-      openWholesale();
-      try { sessionStorage.setItem('cf-wholesale-seen', '1'); } catch { /* storage unavailable */ }
-    }, 3500);
-    return () => clearTimeout(t);
-  }, []);
   const openFortune = () => {
     const d = fortuneRef.current;
     if (!d) return;
