@@ -203,10 +203,12 @@ export default function CandyFortunesPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="cfl-pack"
-          src="/candyfortunes/pouch-front.webp"
-          alt="Pink Candy Fortunes Magic Fruit Sours snack pouch"
-          width={712}
-          height={772}
+          src="/candyfortunes/bag-and-fortunes-1000.webp"
+          srcSet="/candyfortunes/bag-and-fortunes-640.webp 640w, /candyfortunes/bag-and-fortunes-1000.webp 1000w"
+          sizes="(max-width: 900px) 92vw, 560px"
+          alt="Candy Fortunes Magic Fruit Sours bag with 10 mini packs of sour gummies and 10 special fortune cards"
+          width={1000}
+          height={662}
           loading="lazy"
           decoding="async"
         />
