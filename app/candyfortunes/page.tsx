@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import SparkleField from '@/app/components/SparkleField';
 import GlitterDots from '@/app/components/GlitterDots';
+import FaqList from '@/app/components/FaqList';
+import { CANDY_FAQ, CANDY_HASHTAGS, SITE_URL } from '@/app/lib/seo';
 
 type Star = { id: number; left: string; top: string; size: number; delay: string; duration: string; drift: string };
 
@@ -218,6 +220,13 @@ export default function CandyFortunesPage() {
         <button type="button" className="cfl-btn" onClick={openWholesale}>
           <span aria-hidden="true">&#10022;</span>Contact Us
         </button>
+      </section>
+
+      <section className="cfl-faq relative z-10" id="faq">
+        <small className="cfl-ws-eyebrow">&#10022; Questions &#10022;</small>
+        <h2 className="cfl-h2">Candy Fortunes FAQ</h2>
+        <FaqList faq={CANDY_FAQ} url={`${SITE_URL}/candyfortunes`} variant="candy" />
+        <p className="cfl-tags">{CANDY_HASHTAGS.join('  ')}</p>
       </section>
 
       <footer className="cfl-foot relative z-10">

@@ -6,6 +6,8 @@ import NavBar from '@/app/components/NavBar';
 import Footer from '@/app/components/Footer';
 import SparkleField from '@/app/components/SparkleField';
 import GlitterDots from '@/app/components/GlitterDots';
+import FaqList from '@/app/components/FaqList';
+import { HOME_FAQ, SITE_URL } from '@/app/lib/seo';
 
 // Gold stars for the loading screen. Fixed positions so it renders instantly, before any script runs.
 const LOADER_STARS = [
@@ -380,6 +382,23 @@ function TestimonialsSection() {
   );
 }
 
+function FaqSection() {
+  return (
+    <section id="faq" className="relative py-20 md:py-28 bg-glam-pink overflow-hidden">
+      <GlitterDots count={10} />
+      <div className="max-w-3xl mx-auto px-6 relative z-10">
+        <div className="text-center mb-10">
+          <p className="font-display text-sm tracking-[0.3em] uppercase text-pink-500 mb-3">&#10024; Questions &#10024;</p>
+          <h2 className="font-display text-3xl md:text-5xl text-purple-900">
+            Psychic Readings on 30A &amp; the Emerald Coast
+          </h2>
+        </div>
+        <FaqList faq={HOME_FAQ} url={SITE_URL} />
+      </div>
+    </section>
+  );
+}
+
 function ContactSection() {
   return (
     <section id="contact" className="relative py-24 md:py-32 bg-glam-light overflow-hidden">
@@ -481,6 +500,7 @@ export default function Home() {
       <AboutSection />
       <TikTokSection />
       <TestimonialsSection />
+      <FaqSection />
       <ContactSection />
       <Footer />
     </main>
