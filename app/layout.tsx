@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Cynthia Faye | The Gift — Psychic Medium in Santa Rosa Beach, 30A & Destin, FL",
   description:
     "Cynthia Faye, “The Gift,” is a psychic medium and spiritual coach in Santa Rosa Beach on 30A with more than 45 years of experience. Luxury Diamond, Signature and Crossover readings in person, by phone or Zoom. Serving Destin, Panama City Beach and the Emerald Coast.",
-  keywords: ["best psychic Santa Rosa Beach", "psychic 30A", "psychic medium Destin", "psychic Panama City Beach", "Emerald Coast psychic", "psychic reading near me", "medium near me", "psychic medium Florida", "connect with loved ones who passed", "psychic party 30A", "spiritual coach", "Cynthia Faye", "Cynthia Faye The Gift", "Candy Fortunes"],
+  keywords: ["best psychic Santa Rosa Beach", "psychic 30A", "psychic medium Destin", "psychic Panama City Beach", "Emerald Coast psychic", "psychic reading near me", "medium near me", "psychic medium Florida", "connect with loved ones who passed", "psychic party 30A", "spiritual coach", "Cynthia Faye", "Cynthia Faye The Gift", "Candy Fortunes", "30A bachelorette party", "30A events", "bachelorette party ideas Destin", "psychic party", "girls trip 30A"],
   alternates: { canonical: "/" },
   openGraph: {
     title: "Cynthia Faye | The Gift — Psychic Medium & Spiritual Coach",

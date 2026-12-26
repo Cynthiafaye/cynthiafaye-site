@@ -202,8 +202,9 @@ function ServicesSection() {
               <div>
                 <h4 className="font-display text-lg text-pink-600 mb-2">Party Bookings</h4>
                 <p className="text-purple-700/80 font-body text-base">
-                  Hosting a gathering? Book Cynthia for your party, corporate event, or private group session. An unforgettable experience for your guests.
+                  Hosting a gathering? Book Cynthia for your bachelorette party, girls&apos; trip, vacation rental get-together, corporate event, or private group session on 30A. An unforgettable experience for your guests.
                 </p>
+                <a href="/psychic-parties" className="inline-block mt-2 font-display text-sm tracking-[0.12em] uppercase text-pink-600 hover:text-purple-700">Plan a psychic party &rarr;</a>
               </div>
               <div>
                 <h4 className="font-display text-lg text-pink-600 mb-2">Remote Sessions</h4>
@@ -214,6 +215,22 @@ function ServicesSection() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function PartyBand() {
+  return (
+    <section className="cf-party-band relative py-16 md:py-20 overflow-hidden">
+      <GlitterDots count={14} />
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <p className="font-display text-sm tracking-[0.3em] uppercase text-gold-bright mb-3">&#10022; 30A &bull; Destin &bull; Panama City Beach &#10022;</p>
+        <h2 className="font-display text-3xl md:text-5xl leading-tight">Psychic Parties for Bachelorettes, Girls&apos; Trips &amp; Vacation Getaways</h2>
+        <p className="font-body text-xl md:text-2xl text-pink-100 mt-5 max-w-2xl mx-auto">
+          Celebrating on 30A? Bring Cynthia to your beach house, Airbnb or VRBO for a night of readings your group will talk about forever.
+        </p>
+        <a href="/psychic-parties" className="btn-gold inline-block mt-8">&#10024; Plan Your Party &#10024;</a>
       </div>
     </section>
   );
@@ -497,6 +514,7 @@ export default function Home() {
       <NavBar />
       <HeroSection />
       <ServicesSection />
+      <PartyBand />
       <AboutSection />
       <TikTokSection />
       <TestimonialsSection />

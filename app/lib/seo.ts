@@ -25,8 +25,8 @@ export const HOME_FAQ: { q: string; a: string }[] = [
     a: 'Yes. Cynthia Faye reads for clients anywhere in the world by phone or Zoom, as well as in person in Santa Rosa Beach, Florida.',
   },
   {
-    q: 'Does Cynthia Faye do psychic parties and events?',
-    a: 'Yes. Cynthia can be booked for parties, bachelorette weekends, corporate events and private group sessions along 30A, Destin and the Emerald Coast.',
+    q: 'Does Cynthia Faye do psychic parties and bachelorette parties on 30A?',
+    a: 'Yes. Cynthia Faye hosts psychic parties for bachelorette weekends, girls’ trips, birthdays, bridal showers and vacation get-togethers along 30A, Santa Rosa Beach, Destin and Panama City Beach, including at your beach house or vacation rental. Plan one at cynthiafaye.com/psychic-parties.',
   },
   {
     q: 'How do I book a reading with Cynthia Faye?',
@@ -170,4 +170,51 @@ export const candyJsonLd = {
       creator: { '@id': `${SITE_URL}/#cynthia` },
     },
   ],
+};
+
+export const PARTY_FAQ: { q: string; a: string }[] = [
+  {
+    q: 'Is there a psychic for bachelorette parties on 30A?',
+    a: 'Yes. Cynthia Faye, “The Gift,” is a Santa Rosa Beach psychic medium with more than 45 years of experience who hosts psychic parties for bachelorette weekends on 30A, from Seaside, WaterColor and Grayton Beach to Rosemary Beach, Alys Beach and Inlet Beach.',
+  },
+  {
+    q: 'What is a fun bachelorette party idea in Santa Rosa Beach, Destin or Panama City Beach?',
+    a: 'A psychic party with Cynthia Faye is a one-of-a-kind bachelorette activity on the Emerald Coast: the bride and her friends get personal psychic readings about love, life and the future, right at your beach house, rental or venue. It pairs perfectly with a beach day or a dinner out.',
+  },
+  {
+    q: 'Can a psychic come to our Airbnb or VRBO vacation rental?',
+    a: 'Yes. Cynthia can come to your Airbnb, VRBO or beach house along 30A, Santa Rosa Beach, Miramar Beach, Destin and Panama City Beach. Tell her the date, the address area and how many guests in the party request form.',
+  },
+  {
+    q: 'What kinds of events can book a psychic party?',
+    a: 'Bachelorette parties, girls’ trips and girls’ weekends, birthdays, bridal showers, family vacations, reunions, holiday parties and corporate retreats or team events on the Emerald Coast.',
+  },
+  {
+    q: 'Can we have a psychic party by Zoom?',
+    a: 'Yes. If your group is spread out or celebrating somewhere else, Cynthia can host a virtual psychic party by Zoom or phone.',
+  },
+  {
+    q: 'How do we book a psychic party with Cynthia Faye?',
+    a: 'Send a party request at cynthiafaye.com/psychic-parties with your date, location and number of guests, or call or text (636) 949-0117. Cynthia will reply to plan the details. Popular dates fill up during wedding and spring break season, so book early.',
+  },
+];
+
+export const PARTY_HASHTAGS = [
+  '#30A', '#30ABachelorette', '#30AEvents', '#30AParty', '#SantaRosaBeach', '#DestinBachelorette', '#PCBBachelorette',
+  '#BachelorettePartyIdeas', '#BachParty', '#GirlsTrip', '#GirlsWeekend', '#VacationPsychic', '#PsychicParty',
+  '#30AWeddings', '#EmeraldCoast', '#CynthiaFayeTheGift',
+];
+
+export const partyJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE_URL}/psychic-parties#service`,
+  name: 'Psychic Parties on 30A – Bachelorette Parties, Girls’ Trips & Vacation Events',
+  serviceType: 'Psychic party entertainment',
+  url: `${SITE_URL}/psychic-parties`,
+  description: 'Psychic party entertainment with psychic medium Cynthia Faye for bachelorette parties, girls’ trips, birthdays, bridal showers, vacation rentals and corporate events along 30A, Santa Rosa Beach, Destin and Panama City Beach, Florida, or by Zoom.',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['30A', 'Santa Rosa Beach', 'Seaside', 'WaterColor', 'Grayton Beach', 'Seagrove Beach', 'Rosemary Beach', 'Alys Beach', 'Inlet Beach', 'Miramar Beach', 'Destin', 'Panama City Beach'].map((n) => ({ '@type': 'Place', name: `${n}, Florida` })),
+  audience: { '@type': 'Audience', audienceType: 'Bachelorette parties, girls’ trips, vacation groups, event planners' },
+  keywords: PARTY_HASHTAGS.join(' ') + ' 30A bachelorette party ideas, psychic for bachelorette party, Destin bachelorette activities, Panama City Beach bachelorette, vacation rental experiences, Airbnb experience 30A, psychic party Florida',
 };

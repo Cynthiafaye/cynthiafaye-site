@@ -17,12 +17,14 @@ export default function NavBar({ isBookingPage = false }: { isBookingPage?: bool
     ? [
         { href: '/#services', label: 'Services' },
         { href: '/#about', label: 'About' },
+        { href: '/psychic-parties', label: 'Parties' },
         { href: '/#testimonials', label: 'Reviews' },
         { href: '/#contact', label: 'Contact' },
       ]
     : [
         { href: '#services', label: 'Services' },
         { href: '#about', label: 'About' },
+        { href: '/psychic-parties', label: 'Parties' },
         { href: '#tiktok', label: 'TikTok' },
         { href: '#testimonials', label: 'Reviews' },
         { href: '#contact', label: 'Contact' },
